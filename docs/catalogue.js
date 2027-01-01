@@ -135,6 +135,20 @@ restore();
 // Sans boîte de dialogue, chaque série reste intégralement visible.
 const viewer = select('dialog');
 if (typeof viewer.showModal === 'function') {
+  // Limiter les demandes aux cartes proches de l’écran, y compris après un filtre.
+  // Les sources HTML restent disponibles pour l’indexation et sans JavaScript.
+  if ('IntersectionObserver' in window) {
+    const previews = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting || target.closest('li').hidden) continue;
+        target.classList.add('in-range');
+        previews.unobserve(target);
+      }
+    }, {rootMargin:'48px 0px'});
+    for (const {element} of cards) previews.observe(element.querySelector('.card'));
+    gallery.classList.add('progressive');
+  }
+
   const stage = select('#photo');
   const thumbs = select('#thumbs');
   const intro = select('#apercu');
@@ -148,11 +162,11 @@ if (typeof viewer.showModal === 'function') {
   function display(index) {
     activeIndex = (index + activeViews.length) % activeViews.length;
     const view = activeViews[activeIndex];
-    const image = view.querySelector('img').cloneNode();
-    image.removeAttribute('srcset');
-    image.removeAttribute('sizes');
-    image.loading = 'eager';
-    image.removeAttribute('itemprop');
+    const source = view.querySelector('img');
+    const image = new Image();
+    image.alt = source.alt;
+    image.fetchPriority = 'high';
+    image.src = source.src;
     stage.replaceChildren(image);
     select('#legende').textContent = view.querySelector('[itemprop="caption"]').textContent;
     select('#position').textContent = (activeIndex + 1) + ' / ' + activeViews.length;
@@ -184,13 +198,11 @@ if (typeof viewer.showModal === 'function') {
     thumbs.replaceChildren();
     activeViews.forEach((view, i) => {
       const button = document.createElement('button');
-      const photo = view.querySelector('img').cloneNode();
-      photo.removeAttribute('srcset');
-      photo.removeAttribute('sizes');
-      photo.src = photo.dataset.thumb;
+      // Cloner l’image peut lancer le téléchargement du JPEG avant celui de la miniature.
+      const photo = new Image();
       photo.alt = '';
-      photo.loading = 'eager';
-      photo.removeAttribute('itemprop');
+      photo.fetchPriority = 'low';
+      photo.src = view.querySelector('img').dataset.thumb;
       button.setAttribute('aria-label', 'Photo ' + (i + 1) + ', ' +
         view.querySelector('[itemprop="caption"]').textContent);
       button.append(photo);
