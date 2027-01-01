@@ -1,0 +1,21 @@
+name: Proposer une amélioration
+description: Suggérer une évolution du logiciel ou du site.
+title: '[Idée] '
+body:
+- type: markdown
+  attributes:
+    value: '**Ce ticket est public.** Ne publiez ni coordonnées, ni justificatifs, ni captures contenant des données personnelles. Pour un échange privé, consultez les [coordonnées et les informations sur vos données](https://silventis.github.io/Silventis-Releases/mentions-legales.html#contact).'
+- type: textarea
+  id: besoin
+  attributes:
+    label: Que souhaitez-vous faire ?
+    description: Donnez un exemple de situation où cela vous serait utile.
+  validations:
+    required: true
+- type: textarea
+  id: solution
+  attributes:
+    label: Quelle amélioration proposez-vous ?
+    description: Décrivez votre idée si vous en avez déjà une.
+  validations:
+    required: false

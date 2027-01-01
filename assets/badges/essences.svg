@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="24" viewBox="0 0 102 24" role="img" aria-label="60 Essences">
+  <title>60 Essences</title>
+  <defs><clipPath id="edge"><rect width="102" height="24" rx="5"/></clipPath></defs>
+  <g clip-path="url(#edge)">
+    <rect width="102" height="24" fill="#354758"/>
+    <rect x="68" width="34" height="24" fill="#0076B6"/>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="12.5" text-anchor="middle" fill="#fff">
+    <text x="34" y="16.5" font-weight="500">Essences</text>
+    <text x="85" y="16.5" font-weight="600">60</text>
+  </g>
+</svg>

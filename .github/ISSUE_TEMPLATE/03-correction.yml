@@ -1,0 +1,28 @@
+name: Signaler une erreur de contenu
+description: Corriger une fiche, un crédit photo ou un texte du site.
+title: '[Correction] '
+body:
+- type: markdown
+  attributes:
+    value: '**Ce ticket est public.** Ne publiez ni coordonnées, ni justificatifs, ni captures contenant des données personnelles. Pour un échange privé, consultez les [coordonnées et les informations sur vos données](https://silventis.github.io/Silventis-Releases/mentions-legales.html#contact).'
+- type: input
+  id: element
+  attributes:
+    label: Quel élément est concerné ?
+    description: Indiquez la rubrique, l’essence ou le titre de la photo.
+  validations:
+    required: true
+- type: textarea
+  id: correction
+  attributes:
+    label: Que faudrait-il corriger ?
+    description: Décrivez l’erreur et, si possible, la correction proposée.
+  validations:
+    required: true
+- type: input
+  id: source
+  attributes:
+    label: Source publique
+    description: Ajoutez uniquement une référence déjà publique si vous en avez une.
+  validations:
+    required: false

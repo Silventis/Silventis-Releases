@@ -1,0 +1,28 @@
+name: Signaler un bug
+description: Décrire un dysfonctionnement du logiciel ou du site.
+title: '[Bug] '
+body:
+- type: markdown
+  attributes:
+    value: '**Ce ticket est public.** Ne publiez ni coordonnées, ni justificatifs, ni captures contenant des données personnelles. Pour un échange privé, consultez les [coordonnées et les informations sur vos données](https://silventis.github.io/Silventis-Releases/mentions-legales.html#contact).'
+- type: input
+  id: contexte
+  attributes:
+    label: Où se produit le problème ?
+    description: Indiquez la version de Silventis et de Windows ou, pour le site, le navigateur utilisé.
+  validations:
+    required: true
+- type: textarea
+  id: etapes
+  attributes:
+    label: Comment reproduire le problème ?
+    description: Décrivez les étapes dans l’ordre.
+  validations:
+    required: true
+- type: textarea
+  id: resultat
+  attributes:
+    label: Quel résultat obtenez-vous ?
+    description: Précisez aussi ce que vous attendiez.
+  validations:
+    required: true
